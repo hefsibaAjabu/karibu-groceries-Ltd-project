@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | Karibu Groceries LTD</title>
+    <link rel="stylesheet" href="CSS/styleHome.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="sidebar">
+            <div class="logo-section">
+                <h2>KGL</h2>
+                <span>Wholesale Portal</span>
+            </div>
+            <ul>
+                <li><a href="home.html" class="active"><i class="fas fa-home"></i> Home</a></li>
+                <li class="manager-only"><a href="manager.html"><i class="fas fa-truck-loading"></i> Procurement</a></li>
+                <li class="agent-only"><a href="sales.html"><i class="fas fa-shopping-cart"></i> Sales</a></li>
+                <li class="director-only"><a href="director.html"><i class="fas fa-chart-line"></i> Director Reports</a></li>
+                <li><a href="index.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </nav>
+
+        <main class="content">
+            <header class="home-header">
+                <div class="welcome">
+                    <h1>Welcome Back, <span id="userName">User</span></h1>
+                    <p>Today is <span id="currentDate"></span></p>
+                </div>
+                <div class="branch-tag">
+                    <span id="userBranch">Branch: Maganjo</span>
+                </div>
+            </header>
+
+            <section class="quick-stats grid-form">
+                <div class="card stat-card">
+                    <i class="fas fa-seedling"></i>
+                    <h3>Produce Types</h3>
+                    <p>5 Categories</p> </div>
+                <div class="card stat-card">
+                    <i class="fas fa-warehouse"></i>
+                    <h3>Active Branches</h3>
+                    <p>Maganjo & Matugga</p> </div>
+                <div class="card stat-card">
+                    <i class="fas fa-info-circle"></i>
+                    <h3>Stock Status</h3>
+                    <p id="stockAlert">All items available</p>
+                </div>
+            </section>
+
+            <section class="role-actions card">
+                <h2>Quick Actions</h2>
+                <div id="actionButtons" class="grid-form">
+                    <button class="btn-primary" onclick="location.href='sales.html'">New Cash Sale</button>
+                    <button class="btn-primary" onclick="location.href='sales.html#credit'">Process Credit</button>
+                    <button class="btn-success manager-only" onclick="location.href='manager.html'">Add Stock Entry</button>
+                </div>
+            </section>
+
+            <section class="announcements card">
+                <h2>Business Overview</h2>
+                <p>KGL deals in Beans, Grain Maize, Cow peas, G-nuts, and Soybeans.  All stock is procured from individual dealers (min 1000kg), companies, or our own farms in Maganjo and Matugga. [cite: 7, 8]</p>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Set Date
+        document.getElementById('currentDate').innerText = new Date().toDateString();
+        
+        // Role-based UI visibility logic (Simulated)
+        const userRole = localStorage.getItem('role') || 'agent'; // Default for demo
+        
+        if (userRole !== 'manager') {
+            document.querySelectorAll('.manager-only').forEach(el => el.style.display = 'none');
+        }
+        if (userRole !== 'director') {
+            document.querySelectorAll('.director-only').forEach(el => el.style.display = 'none');
+        }
+    </script>
+</body>
+</html>
